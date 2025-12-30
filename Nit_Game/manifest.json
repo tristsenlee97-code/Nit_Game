@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Nit Game (Multiplayer Sync)",
+  "version": "2.0.0",
+  "description": "Nit Game tracker + settlement for PokerNow tables with optional real-time multiplayer sync via WebSocket hub.",
+  "permissions": ["storage", "tabs"],
+  "host_permissions": ["https://www.pokernow.club/*"],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Nit Game - Sync Control"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.pokernow.club/games/*"],
+      "js": ["src/storage.js", "src/settlement.js", "src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
+
